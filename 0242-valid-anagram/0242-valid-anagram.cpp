@@ -1,29 +1,48 @@
+// class Solution {
+// public:
+//     bool isAnagram(string s, string t) {
+//         if(s.size()!=t.size()){
+//             return false;
+//         }
+//         unordered_map<char,int>mp1;
+//      unordered_map<char,int>mp2;
 
+//      for(int i=0;i<s.size();i++){
+//         mp1[s[i]]++;
+//      }
+//      for(int j=0;j<t.size();j++){
+//         mp2[t[j]]++;
+//      }
+//       for(char: s ){
+//         if(mp1[ch]!=mp2[ch]){
+//             return false;
+//         }
+
+//       }
+//       return true;
+//     }
+// };
 class Solution {
 public:
     bool isAnagram(string s, string t) {
 
-        if(s.size() != t.size()) {
+        if(s.size() != t.size()){
             return false;
         }
 
         unordered_map<char,int> mp1;
         unordered_map<char,int> mp2;
 
-        // Frequency of s
-        for(int i = 0; i < s.size(); i++) {
+        for(int i=0; i<s.size(); i++){
             mp1[s[i]]++;
         }
 
-        // Frequency of t
-        for(int i = 0; i < t.size(); i++) {
-            mp2[t[i]]++;
+        for(int j=0; j<t.size(); j++){
+            mp2[t[j]]++;
         }
 
-        // Compare frequencies
-        for(int i = 0; i < s.size(); i++) {
-
-            if(mp1[s[i]] != mp2[s[i]]) {
+        for(char ch : s){
+            if(mp1[ch] != mp2[ch]){
                 return false;
             }
         }
