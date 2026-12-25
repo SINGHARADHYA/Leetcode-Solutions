@@ -7,10 +7,11 @@ public:
         }
         unordered_set<int>st;
         for(auto it:mp){
-            if(st.find(it.second)!=st.end() )
+            if(st.find(it.second)!=st.end())
             return false;
+            
+          st.insert(it.second);
 
-           st.insert(it.second);
         }
         return true;
     }
